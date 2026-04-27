@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>@thejoelwong — Social Media Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --green: #1c3a1e;
+    --green-light: #2a4d2c;
+    --cream: #f5f0e8;
+    --cream-muted: #c8c0b0;
+    --gold: #c8a84b;
+    --white: #ffffff;
+    --serif: 'Playfair Display', Georgia, serif;
+    --sans: 'DM Sans', system-ui, sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--green);
+    color: var(--cream);
+    font-family: var(--sans);
+    font-weight: 300;
+    line-height: 1.7;
+    font-size: 16px;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.25rem 4rem;
+    background: rgba(28, 58, 30, 0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(200, 192, 176, 0.12);
+  }
+
+  .nav-logo {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    letter-spacing: 0.02em;
+    color: var(--cream);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--cream-muted);
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--cream); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 8rem 4rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -10%;
+    right: -5%;
+    width: 55%;
+    height: 110%;
+    background: var(--green-light);
+    clip-path: polygon(15% 0%, 100% 0%, 100% 100%, 0% 100%);
+    opacity: 0.5;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    position: relative;
+  }
+
+  .hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(2.8rem, 6vw, 5.5rem);
+    line-height: 1.08;
+    font-weight: 900;
+    max-width: 700px;
+    position: relative;
+    margin-bottom: 2rem;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-sub {
+    font-size: 1.05rem;
+    color: var(--cream-muted);
+    max-width: 480px;
+    position: relative;
+    margin-bottom: 3rem;
+    line-height: 1.8;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 0.9rem 2rem;
+    border: 1px solid var(--cream);
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-family: var(--sans);
+    font-weight: 500;
+    transition: background 0.2s, color 0.2s;
+    position: relative;
+  }
+
+  .btn:hover {
+    background: var(--cream);
+    color: var(--green);
+  }
+
+  .btn-gold {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  .btn-gold:hover {
+    background: var(--gold);
+    color: var(--green);
+  }
+
+  .hero-handle {
+    position: absolute;
+    bottom: 3rem;
+    right: 4rem;
+    font-family: var(--serif);
+    font-size: 0.85rem;
+    color: var(--cream-muted);
+    letter-spacing: 0.05em;
+  }
+
+  /* SECTIONS */
+  section {
+    padding: 7rem 4rem;
+  }
+
+  .section-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    line-height: 1.15;
+    font-weight: 700;
+    margin-bottom: 2rem;
+  }
+
+  /* DIVIDER */
+  .divider {
+    width: 100%;
+    height: 1px;
+    background: rgba(200, 192, 176, 0.15);
+  }
+
+  /* ABOUT */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: start;
+    margin-top: 3rem;
+  }
+
+  .about-body p {
+    color: var(--cream-muted);
+    margin-bottom: 1.5rem;
+    font-size: 1.05rem;
+    line-height: 1.85;
+  }
+
+  .about-body p strong {
+    color: var(--cream);
+    font-weight: 500;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .stat-card {
+    border: 1px solid rgba(200, 192, 176, 0.18);
+    padding: 1.75rem 1.5rem;
+  }
+
+  .stat-number {
+    font-family: var(--serif);
+    font-size: 2.4rem;
+    font-weight: 900;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+
+  .stat-label {
+    font-size: 0.8rem;
+    color: var(--cream-muted);
+    letter-spacing: 0.05em;
+    line-height: 1.5;
+  }
+
+  /* SERVICE */
+  .service-block {
+    background: var(--green-light);
+    padding: 4rem;
+    margin-top: 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .service-block::after {
+    content: '"';
+    position: absolute;
+    right: 3rem;
+    top: -1rem;
+    font-family: var(--serif);
+    font-size: 15rem;
+    color: rgba(200, 192, 176, 0.04);
+    line-height: 1;
+  }
+
+  .service-headline {
+    font-family: var(--serif);
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    max-width: 600px;
+  }
+
+  .service-headline em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .service-body {
+    color: var(--cream-muted);
+    max-width: 550px;
+    font-size: 1rem;
+    line-height: 1.85;
+    margin-bottom: 2.5rem;
+  }
+
+  /* CLIENT ROSTER */
+  .roster-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 0;
+    margin-top: 3rem;
+    border: 1px solid rgba(200, 192, 176, 0.18);
+  }
+
+  .roster-card {
+    padding: 2.5rem 2rem;
+    border-right: 1px solid rgba(200, 192, 176, 0.18);
+    border-bottom: 1px solid rgba(200, 192, 176, 0.18);
+  }
+
+  .roster-card:last-child {
+    border-right: none;
+  }
+
+  .roster-org {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+
+  .roster-desc {
+    font-size: 0.95rem;
+    color: var(--cream-muted);
+    line-height: 1.75;
+  }
+
+  /* SAMPLE CONTENT */
+  .content-types {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+
+  .content-type-card {
+    background: var(--green-light);
+    padding: 2.5rem;
+    position: relative;
+  }
+
+  .content-type-number {
+    font-family: var(--serif);
+    font-size: 4rem;
+    font-weight: 900;
+    color: rgba(200, 192, 176, 0.1);
+    position: absolute;
+    top: 1rem;
+    right: 1.5rem;
+    line-height: 1;
+  }
+
+  .content-type-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.75rem;
+  }
+
+  .content-type-title {
+    font-family: var(--serif);
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+  }
+
+  .content-type-desc {
+    font-size: 0.9rem;
+    color: var(--cream-muted);
+    line-height: 1.75;
+  }
+
+  /* CAMPAIGNS */
+  .campaign-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+
+  .campaign-card {
+    border: 1px solid rgba(200, 192, 176, 0.18);
+    padding: 2.5rem;
+  }
+
+  .campaign-tag {
+    display: inline-block;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    border: 1px solid rgba(200, 168, 75, 0.4);
+    color: var(--gold);
+    padding: 0.3rem 0.75rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .campaign-title {
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    line-height: 1.3;
+  }
+
+  .campaign-metrics {
+    display: flex;
+    gap: 2rem;
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(200, 192, 176, 0.15);
+  }
+
+  .metric {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .metric-val {
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: var(--gold);
+  }
+
+  .metric-name {
+    font-size: 0.72rem;
+    color: var(--cream-muted);
+    letter-spacing: 0.05em;
+  }
+
+  .campaign-desc {
+    font-size: 0.92rem;
+    color: var(--cream-muted);
+    line-height: 1.75;
+  }
+
+  /* REELS */
+  .reels-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .reel-card {
+    background: var(--green-light);
+    padding: 2rem 1.75rem;
+  }
+
+  .reel-client {
+    font-size: 0.68rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--cream-muted);
+    margin-bottom: 1rem;
+  }
+
+  .reel-views {
+    font-family: var(--serif);
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 0.35rem;
+  }
+
+  .reel-label {
+    font-size: 0.8rem;
+    color: var(--cream-muted);
+  }
+
+  /* CTA */
+  .cta-section {
+    background: var(--green-light);
+    padding: 7rem 4rem;
+    text-align: center;
+  }
+
+  .cta-section .section-title {
+    max-width: 600px;
+    margin: 0 auto 1.5rem;
+  }
+
+  .cta-sub {
+    color: var(--cream-muted);
+    max-width: 440px;
+    margin: 0 auto 3rem;
+    font-size: 1rem;
+    line-height: 1.8;
+  }
+
+  .btn-row {
+    display: flex;
+    justify-content: center;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+  }
+
+  /* FOOTER */
+  footer {
+    padding: 2.5rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(200, 192, 176, 0.12);
+    font-size: 0.8rem;
+    color: var(--cream-muted);
+  }
+
+  footer a {
+    color: var(--cream-muted);
+    letter-spacing: 0.05em;
+  }
+
+  footer a:hover { color: var(--cream); }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 5rem 1.5rem; }
+    .hero { padding: 7rem 1.5rem 4rem; }
+    .about-grid, .content-types, .campaign-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .reels-row { grid-template-columns: 1fr; }
+    .roster-card { border-right: none; }
+    .roster-card:last-child { border-bottom: none; }
+    .service-block { padding: 2.5rem; }
+    .hero-handle { display: none; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; }
+    .cta-section { padding: 5rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-logo">@thejoelwong</span>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#clients">Clients</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow">Social Media Consultant</div>
+  <h1>Your cause is worth<br><em>showing up for.</em></h1>
+  <p class="hero-sub">I help NGOs turn what they care about into content people actually watch, share, and feel — so your events stop being well-kept secrets.</p>
+  <div>
+    <a href="#work" class="btn">See the work</a>
+  </div>
+  <div class="hero-handle">@thejoelwong</div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">About</div>
+  <h2 class="section-title">I've raised funds with stories.<br>Now I tell them for others.</h2>
+  <div class="about-grid">
+    <div class="about-body">
+      <p>I'm Joel. I produce content that moves people, sometimes <strong>literally</strong> — 400km by bike and 80km on foot — to raise funds for causes I believe in.</p>
+      <p>That same ability to build a story people follow and act on is what I bring to the NGOs I work with. I'm not here to make your feed look busier. I'm here to make your <strong>events harder to ignore.</strong></p>
+      <p>I know how to run a polished corporate page and I know how to craft a personal story series that makes strangers feel something. Both matter depending on who you're trying to reach.</p>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-number">RM55k+</div>
+        <div class="stat-label">Raised through self-produced campaigns</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">295k+</div>
+        <div class="stat-label">Organic views across produced content</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">3</div>
+        <div class="stat-label">NGO and social enterprise clients</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">6k+</div>
+        <div class="stat-label">Organic impressions built from zero (Edutropism)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-label">What I offer</div>
+  <h2 class="section-title">Ongoing support, not one-off posts.</h2>
+  <div class="service-block">
+    <div class="service-headline">I work with NGOs on ongoing social media until your <em>events have the audience they deserve.</em></div>
+    <p class="service-body">Most NGO content looks like a noticeboard — announcements, dates, registration links. Nothing that makes someone stop scrolling and think "I need to be in that room." I help you build a content rhythm that creates anticipation, not just awareness. We work together until you're hitting the numbers that matter to you.</p>
+    <a href="#contact" class="btn btn-gold">Let's talk</a>
+  </div>
+
+  <div class="content-types">
+    <div class="content-type-card">
+      <div class="content-type-number">01</div>
+      <div class="content-type-label">Content Type</div>
+      <div class="content-type-title">Event storytelling</div>
+      <p class="content-type-desc">Building a narrative arc around your workshops and events — before, during, and after — so your audience feels like they're missing something if they don't show up.</p>
+    </div>
+    <div class="content-type-card">
+      <div class="content-type-number">02</div>
+      <div class="content-type-label">Content Type</div>
+      <div class="content-type-title">Speaker and facilitator profiles</div>
+      <p class="content-type-desc">Visually consistent, professionally crafted graphics that position your speakers as worth listening to before the event even starts.</p>
+    </div>
+    <div class="content-type-card">
+      <div class="content-type-number">03</div>
+      <div class="content-type-label">Content Type</div>
+      <div class="content-type-title">Personal story series</div>
+      <p class="content-type-desc">Short-form content that humanises your organisation — the people behind it, the communities you serve, the change you're making week by week.</p>
+    </div>
+    <div class="content-type-card">
+      <div class="content-type-number">04</div>
+      <div class="content-type-label">Content Type</div>
+      <div class="content-type-title">Reels and highlight videos</div>
+      <p class="content-type-desc">Short video content produced to reach audiences beyond your existing followers, with a track record of breaking into the six-figure view range.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CLIENTS -->
+<section id="clients">
+  <div class="section-label">Client Roster</div>
+  <h2 class="section-title">Organisations I've worked with.</h2>
+  <div class="roster-grid">
+    <div class="roster-card">
+      <div class="roster-org">Keller Williams Malaysia</div>
+      <p class="roster-desc">Produced the 2022 annual dinner highlight video for Malaysia's largest real estate franchise network.</p>
+    </div>
+    <div class="roster-card">
+      <div class="roster-org">TBN Asia</div>
+      <p class="roster-desc">Content strategy and management for a Southeast Asia-wide ecosystem supporting social enterprises serving marginalized communities.</p>
+    </div>
+    <div class="roster-card">
+      <div class="roster-org">Edutropism</div>
+      <p class="roster-desc">Built the LinkedIn presence from zero — 90 followers and 6,000+ organic impressions in 3 months.</p>
+    </div>
+    <div class="roster-card" style="border-right: none;">
+      <div class="roster-org">100Glasses.my</div>
+      <p class="roster-desc">Produced short-form Reels reaching 100,000 and 192,000 views, promoting affordable eyewear to Malaysian audiences.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CAMPAIGNS -->
+<section id="work">
+  <div class="section-label">Self-Initiated Campaigns</div>
+  <h2 class="section-title">Proof that the right story moves people to act.</h2>
+  <p style="color: var(--cream-muted); max-width: 540px; margin-bottom: 0.5rem;">These campaigns were built and produced independently — raising funds and awareness for causes I believe in. They show what's possible when content is built around a narrative, not just an announcement.</p>
+
+  <div class="campaign-grid">
+    <div class="campaign-card">
+      <span class="campaign-tag">Alzheimer's Disease Foundation Malaysia</span>
+      <div class="campaign-title">24-Hour Walk Series — 80km across Singapore</div>
+      <p class="campaign-desc">A serialised social media campaign documenting a 24-hour, 80km walk to raise funds for dementia care — building real-time audience engagement across the full 24 hours.</p>
+      <div class="campaign-metrics">
+        <div class="metric">
+          <span class="metric-val">RM7,800</span>
+          <span class="metric-name">Raised</span>
+        </div>
+        <div class="metric">
+          <span class="metric-val">17,000</span>
+          <span class="metric-name">Views</span>
+        </div>
+      </div>
+    </div>
+    <div class="campaign-card">
+      <span class="campaign-tag">Cancer Research Malaysia</span>
+      <div class="campaign-title">400km Cycle Series — KL to Singapore</div>
+      <p class="campaign-desc">A multi-day fundraising campaign following a 400km cycling journey — day-by-day updates that kept audiences following and donating across the full route.</p>
+      <div class="campaign-metrics">
+        <div class="metric">
+          <span class="metric-val">RM23,000</span>
+          <span class="metric-name">Raised</span>
+        </div>
+        <div class="metric">
+          <span class="metric-val">17,500</span>
+          <span class="metric-name">Views</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- REELS -->
+<section>
+  <div class="section-label">Produced Reels</div>
+  <h2 class="section-title">Content that reaches beyond your followers.</h2>
+  <div class="reels-row">
+    <div class="reel-card">
+      <div class="reel-client">100Glasses.my</div>
+      <div class="reel-views">192,000</div>
+      <div class="reel-label">Views &bull; 389 interactions</div>
+    </div>
+    <div class="reel-card">
+      <div class="reel-client">100Glasses.my</div>
+      <div class="reel-views">100,000</div>
+      <div class="reel-label">Views &bull; 418 interactions</div>
+    </div>
+    <div class="reel-card">
+      <div class="reel-client">Edutropism</div>
+      <div class="reel-views">3,300</div>
+      <div class="reel-label">Views &bull; 66 interactions</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+  <div class="section-label">Get in touch</div>
+  <h2 class="section-title">Your events deserve an audience.</h2>
+  <p class="cta-sub">If you're an NGO or social enterprise that wants more people in the room, let's talk about what ongoing content support could look like for you.</p>
+  <div class="btn-row">
+    <a href="mailto:j.wongwe@gmail.com" class="btn btn-gold">Email me</a>
+    <a href="https://www.linkedin.com/in/joel-wong-wui-ern" target="_blank" class="btn">LinkedIn</a>
+  </div>
+</section>
+
+<footer>
+  <span>@thejoelwong &copy; 2025</span>
+  <a href="mailto:j.wongwe@gmail.com">j.wongwe@gmail.com</a>
+</footer>
+
+</body>
+</html>
